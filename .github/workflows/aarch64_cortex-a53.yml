@@ -14,10 +14,13 @@ on:
 env:
   SDK_URL: https://archive.openwrt.org/releases/25.12.5/targets/bcm27xx/bcm2710/openwrt-sdk-25.12.5-bcm27xx-bcm2710_gcc-14.3.0_musl.Linux-x86_64.tar.zst
   SDK_NAME: openwrt-sdk-25.12.5-bcm27xx-bcm2710_gcc-14.3.0_musl.Linux-x86_64.tar.zst
-  UDP2RAW_VERSION: aarch64_cortex-a53-20200818
+  UDP2RAW_VERSION: aarch64_cortex-a53-20261128
   UPLOAD_RELEASE: true
   TZ: Asia/Shanghai
 
+permissions:
+  contents: write
+  
 jobs:
   build:
     runs-on: ubuntu-20.04
