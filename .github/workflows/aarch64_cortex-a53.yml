@@ -11,7 +11,7 @@ on:
 
 env:
   SDK_URL: https://archive.openwrt.org/releases/25.12.5/targets/bcm27xx/bcm2710/openwrt-sdk-25.12.5-bcm27xx-bcm2710_gcc-14.3.0_musl.Linux-x86_64.tar.zst
-  SDK_NAME: openwrt-sdk-25.12.5-bcm27xx-bcm2710_gcc-14.3.0_musl.Linux-x86_64.tar.zst
+  SDK_NAME: openwrt-sdk-25.12.5-bcm27xx-bcm2710_gcc-14.3.0_musl.Linux-x86_64
   UDP2RAW_VERSION: aarch64_cortex-a53-20261128
   UPLOAD_RELEASE: true
   TZ: Asia/Shanghai
@@ -21,7 +21,7 @@ permissions:
   
 jobs:
   build:
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-22.04
 
 
     steps:
@@ -46,8 +46,9 @@ jobs:
       working-directory: /workdir
       run: |
         df -hT $PWD
-        wget $SDK_URL
-        tar --zstd -xf $SDK_NAME
+        wget "$SDK_URL" -O "$SDK_NAME".tar.zst
+        mkdir -p openwrt
+        tar --zstd -xf "$SDK_NAME" -C openwrt --strip-components=1
         mv $SDK_NAME/ openwrt/
         ln -sf /workdir/openwrt $GITHUB_WORKSPACE/openwrt
 
@@ -77,8 +78,7 @@ jobs:
       run: |
         cd openwrt/bin/packages/*/base/
         pwd
-        echo "IPKPACKAGE=$PWD" >> $GITHUB_ENV
-        echo "::set-output name=status::success"
+        echo "status=success" >> "$GITHUB_OUTPUT"
 
     - name: Upload Package to release
       uses: softprops/action-gh-release@v1
@@ -87,4 +87,6 @@ jobs:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       with:
         tag_name: ${{ env.UDP2RAW_VERSION }}
-        files: ${{ env.IPKPACKAGE }}/*
+        files: |
+          openwrt/bin/packages/**/*.apk
+          openwrt/bin/packages/**/*.ipk
