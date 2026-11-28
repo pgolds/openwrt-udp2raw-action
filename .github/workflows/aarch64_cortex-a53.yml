@@ -48,7 +48,7 @@ jobs:
         df -hT $PWD
         wget "$SDK_URL" -O "$SDK_NAME".tar.zst
         mkdir -p openwrt
-        tar --zstd -xf "$SDK_NAME" -C openwrt --strip-components=1
+        tar --zstd -xf "$SDK_NAME".tar.zst -C openwrt --strip-components=1
         mv $SDK_NAME/ openwrt/
         ln -sf /workdir/openwrt $GITHUB_WORKSPACE/openwrt
 
