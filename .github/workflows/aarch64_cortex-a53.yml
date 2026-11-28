@@ -46,12 +46,11 @@ jobs:
       working-directory: /workdir
       run: |
         df -hT $PWD
-        wget "$SDK_URL" -O "$SDK_NAME".tar.zst
-        mkdir -p openwrt
+        wget -q "$SDK_URL" -O "$SDK_NAME".tar.zst 
         tar --zstd -xf "$SDK_NAME".tar.zst
         SDK_DIR=$(find . -maxdepth 1 -mindepth 1 -type d | head -n 1)
         mv "$SDK_DIR" openwrt
-        ln -sf /workdir/openwrt $GITHUB_WORKSPACE/openwrt
+        # ln -sf /workdir/openwrt $GITHUB_WORKSPACE/openwrt
 
     - name: Load udp2raw feeds
       run: |
