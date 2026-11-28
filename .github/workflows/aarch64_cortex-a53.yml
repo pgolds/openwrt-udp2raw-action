@@ -54,20 +54,20 @@ jobs:
     - name: Load udp2raw feeds
       run: |
         echo "$PWD"
-        cd openwrt
+        cd /workdir/openwrt
         git clone https://github.com/pgolds/openwrt-udp2raw.git package/openwrt-udp2raw
         git clone https://github.com/sensec/luci-app-udp2raw.git package/luci-app-udp2raw
         sudo make defconfig
 
     - name: Compile the po2lmo
       run: |
-        cd openwrt/package/luci-app-udp2raw/tools/po2lmo
+        cd /workdir/openwrt/package/luci-app-udp2raw/tools/po2lmo
         sudo make
         sudo make install
 
     - name: Compile the udp2raw
       run: |
-        cd openwrt
+        cd /workdir/openwrt
         sudo make package/openwrt-udp2raw/compile V=s
         sudo make package/luci-app-udp2raw/compile V=s
 
@@ -75,7 +75,7 @@ jobs:
       id: tag
       if: env.UPLOAD_RELEASE == 'true' && !cancelled()
       run: |
-        cd openwrt/bin/packages/*/base/
+        cd /workdir/openwrt/bin/packages/*/base/
         pwd
         echo "status=success" >> "$GITHUB_OUTPUT"
 
@@ -87,5 +87,5 @@ jobs:
       with:
         tag_name: ${{ env.UDP2RAW_VERSION }}
         files: |
-          openwrt/bin/packages/**/*.apk
-          openwrt/bin/packages/**/*.ipk
+          /workdir/openwrt/bin/packages/**/*.apk
+          /workdir/openwrt/bin/packages/**/*.ipk
