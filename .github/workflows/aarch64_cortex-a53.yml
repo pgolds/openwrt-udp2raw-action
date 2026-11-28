@@ -8,8 +8,6 @@ on:
         description: 'SSH connection to Actions'
         required: false
         default: 'false'  
-  watch:
-    types: started
 
 env:
   SDK_URL: https://archive.openwrt.org/releases/25.12.5/targets/bcm27xx/bcm2710/openwrt-sdk-25.12.5-bcm27xx-bcm2710_gcc-14.3.0_musl.Linux-x86_64.tar.zst
